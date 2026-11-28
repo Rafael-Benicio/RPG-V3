@@ -28,3 +28,13 @@ migrado por etapas.
 Assim como as versões anteriores, é um projeto de aprendizado: cada
 tela nova é uma desculpa para entender melhor Python, e os erros no
 caminho fazem parte do processo.
+
+## Execução
+
+Certifique-se de ter o `uv` : https://docs.astral.sh/uv/#__tabbed_1_2
+
+Execute o projeto com  
+```bash
+uv run python main.py
+
+```

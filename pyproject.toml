@@ -1,0 +1,10 @@
+[project]
+name = "rpg-v3"
+version = "0.1.0"
+description = "Terceira versão do meu RPG em Python: pegando a lógica da V2 e dando uma interface gráfica com CustomTkinter, saindo do terminal. Projeto de estudo em andamento."
+readme = "README.md"
+requires-python = ">=3.12.3"
+dependencies = [
+    "colorama>=0.4.6",
+    "customtkinter>=6.0.0",
+]
