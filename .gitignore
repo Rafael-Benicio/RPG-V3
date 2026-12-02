@@ -33,3 +33,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Save local do jogo
+rpg.db
