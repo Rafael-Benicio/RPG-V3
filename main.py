@@ -11,10 +11,9 @@ if __name__=="__main__":
 # Salvar / Carregar ainda não funciona
 # Opção de escolher slot para salvar jogo
 # Tela de background
-# Imagem do inimigo no combate. Estava no plano junto com o fundo e não está na sua lista.
-# Fúria e magia novas no RPG V2
-# Fúria ao levar ataque no V3. Isso existia no V2 e ainda não foi portado, então combina com o tema da Fúria.
-# Amuletos somando bônus: hoje eles só dão print e não mudam ataque nem defesa. É rápido de fazer.
+# Imagem do inimigo no combate futuramente
+# Fúria e magia novas no RPG V2 - Resolvido
+# Amuletos ainda só dão print e não mudam ataque ou defesa.
 
 # Defesa do RPG V2 atualizado funciona
 # Mecanica de geração de foco removida quando skill é usada foi adicionado, conforme atualização do RPG V2
