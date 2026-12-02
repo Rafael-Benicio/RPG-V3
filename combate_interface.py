@@ -11,6 +11,14 @@ from magias import listamagias, executar_magia
 from habilidades import listahabilidades, executar_skill
 import customtkinter as ctk
 
+COR_MSG = {
+    "ouro": "#FFD700",
+    "xp": "#5DADE2",
+    "cura": "#4CD964",
+    "mana": "#4DA6FF",
+    "boss": "#FF5555",
+}
+
 levantou_defesa = False # Adicionado funcionalidade de DEFENDER no meu jogo, visto no video de atualização do RPG V2
 usou_habilidade = False # Removido geração de fúria apos usar habilidade no meu jogo, visto no video de atualização do RPG V2
 
@@ -88,10 +96,10 @@ def atualizar_tela():
     atualizar_barra(hp_inimigo, inimigo.vida, inimigo.vidamax, COR_INIMIGO)
     hp_inimigo_numero.configure(text=f"{max(0, int(inimigo.vida))}/{inimigo.vidamax}")
 
-def escrever_historico(mensagem):
-    historico.configure(state="normal")   # libera para escrita
-    historico.insert("end", "\n" + mensagem)
-    historico.configure(state="disabled")  # trava de novo
+def escrever_historico(mensagem, cor=None): # Adicionado cor ao histórico
+    historico.configure(state="normal")
+    historico.insert("end", "\n" + mensagem, cor)   # sem cor, fica o texto normal
+    historico.configure(state="disabled")
     historico.see("end")
 
 
@@ -114,6 +122,17 @@ def liberar_botoes():
 def verificar_fim(): # Verifica condições, se GAME OVER, ou recompensas
     global botao_continuar
     if jogador.vida <= 0:
+        pedra = next((i for i in jogador.inventario if i.tipo == "revive"), None)
+        if pedra:
+            jogador.removeritem(pedra)
+            jogador.vida = int(jogador.vidamax * 0.6) # Revive com torno de 60% da vida max
+            escrever_historico("A pedra mágica em seu bolso brilha e te traz de volta!", "cura")
+            atualizar_tela()
+            return False
+
+    # Sem a pedra irá dar game over
+        # Ajustar depois para voltar no save caso quiser continuar jogando
+
         escrever_historico("Jogador Derrotado!")
         escrever_historico("GAME OVER")
         bloquear_botoes()
@@ -132,8 +151,9 @@ def verificar_fim(): # Verifica condições, se GAME OVER, ou recompensas
         botao_continuar = ctk.CTkButton(painel, text="Continuar", command=fim_combate)
         botao_continuar.grid(row=4, column=0, sticky="ew", pady=5)
         historico.configure(state="normal")  # libera para escrita
-        historico.insert("end", "\n" + f"Você recebeu {inimigo.ouro} de ouro e {inimigo.xp} de XP!")
-        historico.insert("end", "\n" + f"Seu ouro atual: {jogador.ouro}")
+        escrever_historico(f"Você recebeu {inimigo.ouro} de ouro", "ouro")
+        escrever_historico(f"Você recebeu {inimigo.xp} de XP", "xp")
+        escrever_historico(f"Seu ouro atual: {jogador.ouro}", "ouro")
 
         historico.configure(state="disabled")  # trava de novo
         historico.see("end")
@@ -142,7 +162,7 @@ def verificar_fim(): # Verifica condições, se GAME OVER, ou recompensas
         for item in calculo_combate:
             escrever_historico(item)
 
-        escrever_historico(f"Seu XP: {jogador.xp} / {jogador.xplevel}")
+        escrever_historico(f"Seu XP: {jogador.xp} / {jogador.xplevel}", "xp")
 
         return True
 
@@ -327,6 +347,8 @@ def criar_lado_inimigo(tela):
     hp_inimigo = ctk.CTkProgressBar(painel, width=490, height=20, progress_color=COR_INIMIGO)
     hp_inimigo_numero = ctk.CTkLabel(painel, text="", font=FONTE)
     historico = ctk.CTkTextbox(painel, height=200)
+    for nome, cor in COR_MSG.items():
+        historico.tag_config(nome, foreground=cor)
 
     hp_inimigo.set(0)
     historico.configure(state="disabled")  # somente leitura

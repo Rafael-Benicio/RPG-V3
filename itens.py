@@ -46,7 +46,7 @@ poçoes = [
     Pocao("7", "Elixir de Mana",150, 120, 1, "Restaura 150 de MP", tipo="mana"),
 
     # --- Revive ---
-    Pocao("8", "Pedra da Vida", 0, 350, 1, "Revive automaticamente com 50% da vida ao morrer (consumida ao usar)", tipo="revive"),
+    Pocao("8", " ", 0, 350, 1, "Revive automaticamente com 50% da vida ao morrer (consumida ao usar)", tipo="revive"),
 ]
 
 def usaritem(heroi):

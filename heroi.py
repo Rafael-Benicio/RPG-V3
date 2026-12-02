@@ -144,6 +144,13 @@ class Personagem:
         inimigo.vida -= ataquefinal
         return ataquefinal
 
+    def reviver(self):
+        self.vida = self.vidamax
+        self.mana = self.manamax
+        self.foco = 0
+        self.turnos_veneno = 0  # limpa efeitos de boss, senão volta envenenado
+        self.contador_gelo = 0
+        self.turnos_stun = 0
 
 class Heroi(Personagem):
     def __init__(self, nome):   #  nome, vida 180, ataque 13, defesa 7, mana 30, ouro 30, nivel 1, xp 0, xplevel 40 , foco 0):
