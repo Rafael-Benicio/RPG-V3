@@ -1,7 +1,10 @@
 from menu_interface import janela
 
-janela.mainloop()
+def main():
+    janela.mainloop()
 
+if __name__=="__main__":
+    main()
 
 #  história, habilidades dos bosses
 
