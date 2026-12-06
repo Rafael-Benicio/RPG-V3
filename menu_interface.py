@@ -74,6 +74,7 @@ def texto_status():
             f"Progresso: {zona.progresso}/{zona.lutas_para_boss}")
 
 
+
 # ============================================================
 # TELA INICIAL
 # ============================================================
@@ -94,6 +95,15 @@ ctk.CTkLabel(tela_inicio, text="Iniciar RPG V3", font=FONTE_TITULO).pack(pady=50
 nome_input = ctk.CTkEntry(tela_inicio, placeholder_text="Digite o seu nome", font=("Arial", 24), width=500, height=50)
 nome_input.pack(pady=50)
 ctk.CTkButton(tela_inicio, text="Iniciar", command=salvar_nome).pack(pady=10)
+
+# ============================================================
+# Salvar / Carregar
+# ============================================================
+
+    # Invês de criar um novo copiar o antigo
+from database import  salvar_heroi, carregar_heroi
+ctk.CTkButton(tela_inicio, text="Salvar Jogo", command=lambda: salvar_heroi(jogador)).pack(pady=10)
+ctk.CTkButton(tela_inicio, text="Carregar Jogo", command=lambda: carregar_heroi(jogador)).pack(pady=10)
 
 
 # ============================================================
